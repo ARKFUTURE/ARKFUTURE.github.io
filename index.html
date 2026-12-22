@@ -1,8 +1,5 @@
-﻿<!DOCTYPE html>
-<!-- update time 2026/10/06 | version v1.2 -->
+<!DOCTYPE html>
 <html lang="zh" xml:lang="zh">
-
-<!-- head -->
 
 <head>
     <title>ARKFUTURE</title>
@@ -18,35 +15,27 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <link rel="icon" href="favicon.png">
+    <link rel="preload" as="style" href="theme0.css">
     <link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="//fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@500;600&display=swap">
     <script src="/js.js" defer></script>
 </head>
 
-<!-- body -->
-
 <body>
-
-    <!-- 顶部导航栏 -->
     <nav class="site-header">
-        <!-- 主题切换 -->
         <div class="site-header__theme-switcher">
             <button class="site-header__theme-btn" data-theme="theme0.css" title="T0">T0</button>
             <button class="site-header__theme-btn" data-theme="theme1.css" title="T1">T1</button>
             <button class="site-header__theme-btn" data-theme="theme2.css" title="T2">T2</button>
         </div>
-        <!-- 语言切换 -->
         <a href="en.html" class="site-header__lang-btn">En</a>
     </nav>
 
-    <!-- Hero 主标题区 -->
     <div class="hero">
         <h1 class="hero__title">ARKFUTURE</h1>
     </div>
 
     <main>
-
-        <!-- 关于区块 -->
         <section class="about" id="about">
             <h1 class="about__heading">关于 | About</h1>
             <div class="about__body">
@@ -56,21 +45,19 @@
                     <p>这不是一堆法律术语,但它们是关于什么是允许的指导方针</p>
                     <p><a href="/res/gpg">GnuPG公钥公示</a></p>
                 </ul>
-                <h2 class="about__subheading">加入 | JOIN</h3>
-                    <ul>
-                        <li><a href="//t.me/arkfuture_studio">Telegram: arkfuture_studio</a></li>
-                        <li><a href="#irc">IRC: #arkfuture_studio</a></li>
-                    </ul>
+                <h2 class="about__subheading">加入 | JOIN</h2>
+                <ul>
+                    <li><a href="//t.me/arkfuture_studio">Telegram: arkfuture_studio</a></li>
+                    <li><a href="#irc">IRC: #arkfuture_studio</a></li>
+                </ul>
             </div>
         </section>
 
         <hr class="divider">
 
-        <!-- Services 区块 -->
         <section class="net" id="net">
             <h1 class="net__heading">服务 | Services</h1>
 
-            <!-- 资源库 -->
             <div class="net__body" id="repo">
                 <h2 class="net__subheading">资源库及知识库 | Repo</h2>
                 <ul>
@@ -85,7 +72,6 @@
                 </ul>
             </div>
 
-            <!-- IRC -->
             <div class="net__body" id="irc">
                 <h2 class="net__subheading">中继聊天 | IRC</h2>
                 <ul>
@@ -93,7 +79,7 @@
                     <li>
                         <p>将客户端连接到: <a href="IRC://IRC.ARKFUTURE.TOP:6697">IRC Server</a></p>
                         <p><a href="/res/irc.html">ARKFUTURE irc 网页客户端</a></p>
-                        <iframe src="/res/ircs.html" class="net__widget"></iframe>
+                        <iframe src="/res/ircs.html" class="net__widget" loading="lazy" title="Embedded IRC Client"></iframe>
                         <p>频道名: #arkfuture_studio | #arkfuture_arklab</p>
                     </li>
                     <h3 class="net__label">LiberaChat irc</h3>
@@ -110,7 +96,6 @@
                 </ul>
             </div>
 
-            <!-- 电台 -->
             <div class="net__body" id="radio">
                 <h2 class="net__subheading">电台 | RADIO</h2>
                 <ul>
@@ -118,7 +103,6 @@
                 </ul>
             </div>
 
-            <!-- 订阅源 -->
             <div class="net__body" id="rss">
                 <h2 class="net__subheading">聚合信息源 | RSS/FEED/ATOM</h2>
                 <ul>
@@ -133,23 +117,20 @@
                 </ul>
             </div>
 
-            <!-- 小组件 -->
             <div class="net__body" id="widgets">
                 <h2 class="net__subheading">快捷工具 | Quick Tools</h2>
                 <ul>
                     <li><a href="/res/fl.html" title="快速链接">快速搜索</a></li>
                     <li><a href="/res/conf.html" title="配置文件">配置文件</a></li>
                     <li>
-                        <iframe src="/res/zj.html" class="net__widget" title="Embedded Widget"></iframe>
+                        <iframe src="/res/zj.html" class="net__widget" title="Embedded Widget" loading="lazy"></iframe>
                     </li>
                 </ul>
             </div>
-
         </section>
 
         <hr class="divider">
 
-        <!-- 许可证区块 -->
         <section class="licenses" id="licenses">
             <h1 class="licenses__heading">许可证 | Licenses</h1>
             <div class="licenses__body">
@@ -166,7 +147,6 @@
 
         <hr class="divider">
 
-        <!-- friends -->
         <section class="friends" id="friends">
             <h1 class="friends__heading">友情链接 | Friends</h1>
             <div class="friends__body">
@@ -177,7 +157,6 @@
 
         <hr class="divider">
 
-        <!-- 结束语区块 -->
         <section class="ending" id="ending">
             <h1 class="ending__heading">结束语 | END</h1>
             <div class="ending__body">
@@ -203,7 +182,6 @@
 
     <hr class="divider">
 
-    <!-- footer -->
     <footer class="site-footer">
         <div class="site-footer__inner">
             <p>方舟未来 | 方舟未来工作室/集团/团队 | 方舟实验室</p>
@@ -218,41 +196,3 @@
 </body>
 </html>
 
-<!--
-Thanks:
-ARKFUTURE team/group/studio and Friends
-ParrotSec: parrotsec.org
-INSPIRCD: inspircd/inspircd
-Netcatty: binaricat/Netcatty
--->
-
-<!--
-Announcement:
-All of our services and configuration files will be migrated to Debian 13 on August 9, 2025.
--->
-
-<!--
-Memo:
-C-HK ST-HongKong L-Kowloon O-ARKFUTURE OU-IT&SOC CN-ARKFUTURE
-http://user:password@www.example.com:80/path/index.html#anchor
--->
-
-<!--
-Slant
-    ___    ____  __ __ ________  __________  ______  ______
-   /   |  / __ \/ //_// ____/ / / /_  __/ / / / __ \/ ____/
-  / /| | / /_/ / ,<  / /_  / / / / / / / / / / /_/ / __/   
- / ___ |/ _, _/ /| |/ __/ / /_/ / / / / /_/ / _, _/ /___   
-/_/  |_/_/ |_/_/ |_/_/    \____/ /_/  \____/_/ |_/_____/   
-                                                            
----
-ANSI Shadow
- █████╗ ██████╗ ██╗  ██╗███████╗██╗   ██╗████████╗██╗   ██╗██████╗ ███████╗
-██╔══██╗██╔══██╗██║ ██╔╝██╔════╝██║   ██║╚══██╔══╝██║   ██║██╔══██╗██╔════╝
-███████║██████╔╝█████╔╝ █████╗  ██║   ██║   ██║   ██║   ██║██████╔╝█████╗  
-██╔══██║██╔══██╗██╔═██╗ ██╔══╝  ██║   ██║   ██║   ██║   ██║██╔══██╗██╔══╝  
-██║  ██║██║  ██║██║  ██╗██║     ╚██████╔╝   ██║   ╚██████╔╝██║  ██║███████╗
-╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝      ╚═════╝    ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝
-                                                                                                                                                              
--->
-                                                           

@@ -1,8 +1,5 @@
 <!DOCTYPE html>
-<!-- update time 2026/10/06 | version v1.2 -->
 <html lang="en" xml:lang="en">
-
-<!-- head -->
 
 <head>
     <title>ARKFUTURE</title>
@@ -18,35 +15,27 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <link rel="icon" href="favicon.png">
+    <link rel="preload" as="style" href="theme0.css">
     <link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="//fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@500;600&display=swap">
     <script src="/js.js" defer></script>
 </head>
 
-<!-- body -->
-
 <body>
-
-    <!-- Top Navigation Bar -->
     <nav class="site-header">
-        <!-- Theme Switcher -->
         <div class="site-header__theme-switcher">
             <button class="site-header__theme-btn" data-theme="theme0.css" title="T0">T0</button>
             <button class="site-header__theme-btn" data-theme="theme1.css" title="T1">T1</button>
             <button class="site-header__theme-btn" data-theme="theme2.css" title="T2">T2</button>
         </div>
-        <!-- Language Switch -->
         <a href="index.html" class="site-header__lang-btn" title="Switch to Chinese">ZH</a>
     </nav>
 
-    <!-- Hero Section -->
     <div class="hero">
         <h1 class="hero__title">ARKFUTURE</h1>
     </div>
 
     <main>
-
-        <!-- About Section -->
         <section class="about" id="about">
             <h1 class="about__heading">About</h1>
             <div class="about__body">
@@ -56,21 +45,19 @@
                     <p>This is not a pile of legal jargon, but a set of guidelines on what is permitted.</p>
                     <p><a href="/res/gpg">GnuPG Public Key Disclosure</a></p>
                 </ul>
-                <h2 class="about__subheading">Join Us</h3>
-                    <ul>
-                        <li><a href="//t.me/arkfuture_studio">Telegram: arkfuture_studio</a></li>
-                        <li><a href="#irc">IRC: #arkfuture_studio</a></li>
-                    </ul>
+                <h2 class="about__subheading">Join Us</h2>
+                <ul>
+                    <li><a href="//t.me/arkfuture_studio">Telegram: arkfuture_studio</a></li>
+                    <li><a href="#irc">IRC: #arkfuture_studio</a></li>
+                </ul>
             </div>
         </section>
 
         <hr class="divider">
 
-        <!-- Services Section -->
         <section class="net" id="net">
             <h1 class="net__heading">Services</h1>
 
-            <!-- Repositories -->
             <div class="net__body" id="repo">
                 <h2 class="net__subheading">Repositories &amp; Knowledge Base</h2>
                 <ul>
@@ -85,7 +72,6 @@
                 </ul>
             </div>
 
-            <!-- IRC -->
             <div class="net__body" id="irc">
                 <h2 class="net__subheading">IRC (Internet Relay Chat)</h2>
                 <ul>
@@ -93,7 +79,7 @@
                     <li>
                         <p>Connect your client to: <a href="IRC://IRC.ARKFUTURE.TOP">IRC Server</a></p>
                         <p><a href="/res/irc.html">ARKFUTURE IRC Web Client</a></p>
-                        <iframe src="/res/ircs.html" class="net__widget"></iframe>
+                        <iframe src="/res/ircs.html" class="net__widget" loading="lazy" title="Embedded IRC Client"></iframe>
                         <p>Channels: #arkfuture_studio | #arkfuture_arklab</p>
                     </li>
                     <h3 class="net__label">LiberaChat IRC</h3>
@@ -110,7 +96,6 @@
                 </ul>
             </div>
 
-            <!-- Radio -->
             <div class="net__body" id="radio">
                 <h2 class="net__subheading">Radio</h2>
                 <ul>
@@ -118,7 +103,6 @@
                 </ul>
             </div>
 
-            <!-- Feeds -->
             <div class="net__body" id="rss">
                 <h2 class="net__subheading">Feeds | RSS / Atom</h2>
                 <ul>
@@ -133,23 +117,20 @@
                 </ul>
             </div>
 
-            <!-- Widgets -->
             <div class="net__body" id="widgets">
                 <h2 class="net__subheading">Quick Tools</h2>
                 <ul>
                     <li><a href="/res/fl.html" title="Quick Links">Quick Search</a></li>
                     <li><a href="/res/conf.html" title="Configuration Files">Configuration Files</a></li>
                     <li>
-                        <iframe src="/res/zj.html" class="net__widget" title="Embedded Widget"></iframe>
+                        <iframe src="/res/zj.html" class="net__widget" title="Embedded Widget" loading="lazy"></iframe>
                     </li>
                 </ul>
             </div>
-
         </section>
 
         <hr class="divider">
 
-        <!-- Licenses Section -->
         <section class="licenses" id="licenses">
             <h1 class="licenses__heading">Licenses</h1>
             <div class="licenses__body">
@@ -166,7 +147,6 @@
 
         <hr class="divider">
 
-        <!-- Friends Section -->
         <section class="friends" id="friends">
             <h1 class="friends__heading">Friends</h1>
             <div class="friends__body">
@@ -177,7 +157,6 @@
 
         <hr class="divider">
 
-        <!-- Closing Section -->
         <section class="ending" id="ending">
             <h1 class="ending__heading">Closing</h1>
             <div class="ending__body">
@@ -185,7 +164,7 @@
                 <blockquote class="ending__quote">
                     <p>The term "hacker" is used to describe people who are passionate about solving problems and overcoming limitations.</p>
                     <p>"Anyone can be a hacker. You could be a carpenter hacker. It does not have to be high-tech. As long as it involves skill, and you are devoted to what you are doing, you can be a hacker."</p>
-                    <cite>Quoted from <em>The Hacker Ethic and the Spirit of the Information Age</em></cite>
+                    <cite>Quoted from The Hacker Ethic and the Spirit of the Information Age</cite>
                 </blockquote>
                 <p>We also uphold the GNU spirit, believing that openness allows us to make progress together.</p>
                 <p>We advocate lifelong learning—continuous accumulation enriches your life, whether you are working or not.</p>
@@ -203,7 +182,6 @@
 
     <hr class="divider">
 
-    <!-- footer -->
     <footer class="site-footer">
         <div class="site-footer__inner">
             <p>ARKFUTURE | ARKFUTURE STUDIO/GROUP/TEAM | ARK LAB</p>
@@ -218,41 +196,3 @@
 </body>
 </html>
 
-<!--
-Thanks:
-ARKFUTURE team/group/studio and Friends
-ParrotSec: parrotsec.org
-INSPIRCD: inspircd/inspircd
-Netcatty: binaricat/Netcatty
--->
-
-<!--
-Announcement:
-All of our services and configuration files will be migrated to Debian 13 on August 9, 2025.
--->
-
-<!--
-Memo:
-C-HK ST-HongKong L-Kowloon O-ARKFUTURE OU-IT&SOC CN-ARKFUTURE
-http://user:password@www.example.com:80/path/index.html#anchor
--->
-
-<!--
-Slant
-    ___    ____  __ __ ________  __________  ______  ______
-   /   |  / __ \/ //_// ____/ / / /_  __/ / / / __ \/ ____/
-  / /| | / /_/ / ,<  / /_  / / / / / / / / / / /_/ / __/   
- / ___ |/ _, _/ /| |/ __/ / /_/ / / / / /_/ / _, _/ /___   
-/_/  |_/_/ |_/_/ |_/_/    \____/ /_/  \____/_/ |_/_____/   
-                                                            
----
-ANSI Shadow
- █████╗ ██████╗ ██╗  ██╗███████╗██╗   ██╗████████╗██╗   ██╗██████╗ ███████╗
-██╔══██╗██╔══██╗██║ ██╔╝██╔════╝██║   ██║╚══██╔══╝██║   ██║██╔══██╗██╔════╝
-███████║██████╔╝█████╔╝ █████╗  ██║   ██║   ██║   ██║   ██║██████╔╝█████╗  
-██╔══██║██╔══██╗██╔═██╗ ██╔══╝  ██║   ██║   ██║   ██║   ██║██╔══██╗██╔══╝  
-██║  ██║██║  ██║██║  ██╗██║     ╚██████╔╝   ██║   ╚██████╔╝██║  ██║███████╗
-╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝      ╚═════╝    ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝
-                                                                                                                                                              
--->
-                                                           

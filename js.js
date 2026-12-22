@@ -1,154 +1,191 @@
-﻿//  update time 2026/10/06 | version v1.2
+﻿
 
-/* ================================================================
-   主题切换
-   ================================================================ */
+(() => {
+    'use strict';
 
-function loadCSS(href, id = 'theme-css') {
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'style';
-    link.href = href;
-    link.dataset.themeLoading = id;
-
-    link.onload = function () {
-        this.rel = 'stylesheet';
-        this.id = id;
-        delete this.dataset.themeLoading;
-        document.querySelectorAll('#' + id).forEach(el => {
-            if (el !== this) el.remove();
-        });
+    const CONFIG = {
+        theme: {
+            defaultHref: 'theme0.css',
+            allowed: ['theme0.css', 'theme1.css', 'theme2.css'],
+            storageKey: 'theme',
+            linkId: 'theme-css',
+            buttonSelector: '.site-header__theme-btn',
+            activeClass: 'site-header__theme-btn--active'
+        },
+        typewriter: {
+            titles: [
+                'ARKFUTURE',
+                'ARK LAB',
+                'ARKFUTURE STUDIO',
+                '技术无止，勇于创新',
+                '以史为镜，洞察未来'
+            ],
+            typeSpeed: 100,
+            deleteSpeed: 55,
+            pauseFull: 1600,
+            pauseEmpty: 350,
+            blinkInterval: 500
+        }
     };
-    link.onerror = function () {
-        console.warn('[loadCSS] failed:', href);
-        this.remove();
+
+    const storage = {
+        get(key) {
+            try { return localStorage.getItem(key); } catch (_) { return null; }
+        },
+        set(key, value) {
+            try { localStorage.setItem(key, value); } catch (_) {}
+        }
     };
 
-    document.head.appendChild(link);
-}
+    const ThemeLoader = (() => {
+        const cfg = CONFIG.theme;
+        let buttons = [];
 
-loadCSS(localStorage.getItem('theme') || 'theme0.css');
+        function currentHref() {
+            const link = document.getElementById(cfg.linkId);
+            return link ? link.getAttribute('href') : null;
+        }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const themeBtns = document.querySelectorAll('.site-header__theme-btn');
-    const currentTheme = localStorage.getItem('theme') || 'theme0.css';
+        function updateActiveBtn(href) {
+            buttons.forEach(btn => {
+                btn.classList.toggle(cfg.activeClass, btn.dataset.theme === href);
+            });
+        }
 
-    function updateActiveBtn(href) {
-        themeBtns.forEach(btn => {
-            btn.classList.toggle('site-header__theme-btn--active', btn.dataset.theme === href);
-        });
-    }
+        function load(href) {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'style';
+            link.href = href;
+            link.dataset.themeLoading = cfg.linkId;
 
-    updateActiveBtn(currentTheme);
-
-    themeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const href = btn.dataset.theme;
-            loadCSS(href);
-            localStorage.setItem('theme', href);
-            updateActiveBtn(href);
-        });
-    });
-});
-
-
-/* ================================================================
-   标签页标题打字机
-   ================================================================ */
-
-const titles = [
-    "ARKFUTURE",
-    "ARK LAB",
-    "ARKFUTURE STUDIO",
-    "技术无止，勇于创新",
-    "以史为镜，洞察未来"
-];
-
-const TYPEWRITER = {
-    idx:         0,
-    pos:         0,
-    deleting:    false,
-    cursor:      true,
-    blinking:    false,
-    cursorTimer: null,
-    timer:       null,
-
-    TYPE_SPEED:   100,
-    DELETE_SPEED: 55,
-    PAUSE_FULL:   1600,
-    PAUSE_EMPTY:  350,
-
-    render() {
-        const text = titles[this.idx].slice(0, this.pos);
-        document.title = text + (this.cursor ? '█' : ' ');
-    },
-
-    setCursorSolid() {
-        clearInterval(this.cursorTimer);
-        this.blinking = false;
-        this.cursor = true;
-    },
-
-    setCursorBlink() {
-        if (this.blinking) return;
-        this.blinking = true;
-        this.cursorTimer = setInterval(() => {
-            this.cursor = !this.cursor;
-            this.render();
-        }, 500);
-    },
-
-    step() {
-        const cur = titles[this.idx];
-        if (!this.deleting) {
-            if (this.pos < cur.length) {
-                this.setCursorSolid();
-                this.pos++;
-                this.render();
-                this.schedule(this.TYPE_SPEED);
-            } else {
-                this.setCursorBlink();
-                this.schedule(this.PAUSE_FULL, () => {
-                    this.deleting = true;
-                    this.step();
+            link.onload = function () {
+                this.rel = 'stylesheet';
+                this.id = cfg.linkId;
+                delete this.dataset.themeLoading;
+                document.querySelectorAll('#' + cfg.linkId).forEach(el => {
+                    if (el !== this) el.remove();
                 });
-            }
-        } else {
-            if (this.pos > 0) {
-                this.setCursorSolid();
-                this.pos--;
-                this.render();
-                this.schedule(this.DELETE_SPEED);
+                updateActiveBtn(href);
+            };
+
+            link.onerror = function () {
+                console.warn('[ThemeLoader] failed:', href);
+                this.remove();
+                updateActiveBtn(currentHref());
+            };
+
+            document.head.appendChild(link);
+        }
+
+        function init() {
+            buttons = Array.from(document.querySelectorAll(cfg.buttonSelector));
+            const saved = storage.get(cfg.storageKey);
+            const initial = cfg.allowed.includes(saved) ? saved : cfg.defaultHref;
+            load(initial);
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const href = btn.dataset.theme;
+                    if (!cfg.allowed.includes(href)) return;
+                    storage.set(cfg.storageKey, href);
+                    load(href);
+                });
+            });
+        }
+
+        return { load, init };
+    })();
+
+    const TitleTypewriter = (() => {
+        const cfg = CONFIG.typewriter;
+        let idx = 0;
+        let pos = 0;
+        let deleting = false;
+        let cursor = true;
+        let blinking = false;
+        let cursorTimer = null;
+        let timer = null;
+
+        function render() {
+            document.title = cfg.titles[idx].slice(0, pos) + (cursor ? '█' : ' ');
+        }
+
+        function setCursorSolid() {
+            clearInterval(cursorTimer);
+            blinking = false;
+            cursor = true;
+        }
+
+        function setCursorBlink() {
+            if (blinking) return;
+            blinking = true;
+            cursorTimer = setInterval(() => {
+                cursor = !cursor;
+                render();
+            }, cfg.blinkInterval);
+        }
+
+        function schedule(delay, fn) {
+            clearTimeout(timer);
+            timer = setTimeout(fn || step, delay);
+        }
+
+        function step() {
+            const cur = cfg.titles[idx];
+            if (!deleting) {
+                if (pos < cur.length) {
+                    setCursorSolid();
+                    pos++;
+                    render();
+                    schedule(cfg.typeSpeed);
+                } else {
+                    setCursorBlink();
+                    schedule(cfg.pauseFull, () => {
+                        deleting = true;
+                        step();
+                    });
+                }
             } else {
-                this.setCursorBlink();
-                this.idx = (this.idx + 1) % titles.length;
-                this.deleting = false;
-                this.schedule(this.PAUSE_EMPTY);
+                if (pos > 0) {
+                    setCursorSolid();
+                    pos--;
+                    render();
+                    schedule(cfg.deleteSpeed);
+                } else {
+                    setCursorBlink();
+                    idx = (idx + 1) % cfg.titles.length;
+                    deleting = false;
+                    schedule(cfg.pauseEmpty);
+                }
             }
         }
-    },
 
-    schedule(delay, fn) {
-        clearTimeout(this.timer);
-        this.timer = setTimeout(fn || (() => this.step()), delay);
-    },
+        return { start: step };
+    })();
 
-    start() {
-        this.step();
+    const ConsoleCounter = (() => {
+        let counter = 0;
+        return {
+            increment() {
+                const now = new Date();
+                console.log(`计: ${counter}; 时: ${now.toString()}; UTC: ${now.toUTCString()}; 戳: ${now.getTime()};`);
+                counter++;
+            }
+        };
+    })();
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            ThemeLoader.init();
+            TitleTypewriter.start();
+        });
+    } else {
+        ThemeLoader.init();
+        TitleTypewriter.start();
     }
-};
 
-TYPEWRITER.start();
-
-
-/* ================================================================
-   控制台计数器
-   ================================================================ */
-
-let counter = 0;
-
-function incrementCounter() {
-    const now = new Date();
-    console.log(`计: ${counter}; 时: ${now.toString()}; UTC: ${now.toUTCString()}; 戳: ${now.getTime()};`);
-    counter++;
-}
+    window.loadCSS = ThemeLoader.load;
+    window.incrementCounter = ConsoleCounter.increment;
+    window.TYPEWRITER = TitleTypewriter;
+})();

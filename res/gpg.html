@@ -494,6 +494,46 @@
       text-shadow: 0 0 5px rgba(255, 34, 85, .5);
     }
 
+    .search-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      vertical-align: middle;
+    }
+
+    .search-link {
+      font-family: 'Courier New', monospace;
+      font-size: .72em;
+      letter-spacing: .5px;
+      padding: 1px 6px;
+      border: 1px solid rgba(0, 255, 255, .35);
+      border-radius: 2px;
+      color: #00ffff;
+      background: rgba(0, 255, 255, .05);
+      text-decoration: none;
+      transition: all .2s ease;
+    }
+
+    .search-link:hover {
+      color: #fff;
+      border-color: #00ffff;
+      background: rgba(0, 255, 255, .18);
+      text-shadow: 0 0 8px rgba(0, 255, 255, .7);
+    }
+
+    .admin-card .search-link {
+      border-color: rgba(255, 183, 0, .4);
+      color: #ffb700;
+      background: rgba(255, 183, 0, .05);
+    }
+
+    .admin-card .search-link:hover {
+      color: #fff;
+      border-color: #ffb700;
+      background: rgba(255, 183, 0, .2);
+      text-shadow: 0 0 8px rgba(255, 183, 0, .7);
+    }
+
     .armor-block {
       position: relative;
       margin-top: 10px;
@@ -737,9 +777,47 @@
       box-shadow: 0 0 8px rgba(0, 255, 255, .3);
     }
 
-    .error-card::after {
+    .error-card::after,
+    .expired-card::after {
       border-color: #ff2255;
       box-shadow: 0 0 8px rgba(255, 34, 85, .4);
+    }
+
+    .key-card.expired-card {
+      border-color: #ff2255;
+      background: linear-gradient(135deg, rgba(255, 34, 85, .10) 0%, rgba(10, 10, 15, .95) 100%);
+      box-shadow: 0 0 20px rgba(255, 34, 85, .2), inset 0 0 25px rgba(255, 34, 85, .04);
+    }
+
+    .role-tag.expired-tag {
+      color: #ff2255;
+      border-color: #ff2255;
+      background: rgba(255, 34, 85, .12);
+      text-shadow: 0 0 8px rgba(255, 34, 85, .6);
+    }
+
+    .info-label.expired-label,
+    .info-value.expired {
+      color: #ff2255;
+      text-shadow: 0 0 8px rgba(255, 34, 85, .6);
+      font-weight: bold;
+    }
+
+    .error-card .card-name {
+      color: #ff2255;
+      text-shadow: 0 0 8px rgba(255, 34, 85, .6);
+    }
+
+    .footer-status { color: #00ff41; text-shadow: 0 0 8px #00ff41; }
+    .footer-key-count { color: #00ffff; }
+    .footer-admin-count { color: #ffb700; }
+    .footer-alert { color: #00ffff; }
+    .footer-bar.alert .status-dot { background: #ff2255; box-shadow: 0 0 8px #ff2255; }
+    .footer-bar.alert .footer-status { color: #ff2255; text-shadow: 0 0 8px #ff2255; }
+    .footer-bar.alert .footer-alert { color: #ff2255; text-shadow: 0 0 8px rgba(255, 34, 85, .6); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
     ::-webkit-scrollbar {
@@ -787,13 +865,15 @@
   <div class="footer-bar">
     <div class="footer-left">
       <span class="status-dot"></span>
-      <span style="color:#00ff41;text-shadow:0 0 8px #00ff41;">ONLINE</span>
+      <span class="footer-status" id="footerStatus">ONLINE</span>
       <span style="color:#555;">|</span>
-      <span>KEYS: <span style="color:#00ffff;" id="footerKeys">00</span></span>
+      <span>KEYS: <span class="footer-key-count" id="footerKeys">00</span></span>
       <span style="color:#555;">|</span>
-      <span>ADMIN: <span style="color:#ffb700;" id="footerAdmin">00</span></span>
+      <span>ADMIN: <span class="footer-admin-count" id="footerAdmin">00</span></span>
       <span style="color:#555;">|</span>
-      <span>USER: <span style="color:#00ffff;" id="footerUser">00</span></span>
+      <span>USER: <span class="footer-key-count" id="footerUser">00</span></span>
+      <span style="color:#555;">|</span>
+      <span>ALERT: <span class="footer-alert" id="footerAlert">00</span></span>
     </div>
     <div class="footer-right">
       <span style="color:#ff66cc;">v1.0</span>
@@ -802,53 +882,22 @@
 
   <script>
     const keyConfig = [
-      {
-        armor: `-----BEGIN PGP PUBLIC KEY BLOCK-----
-
-mDMEagLuVRYJKwYBBAHaRw8BAQdAeWM0/pHL0izCxlT9jMA+7+lgZFtcSziTr0xa
-BNAt0YO0GVQgPEFSS0ZVVFVSRUBGT1hNQUlMLkNPTT6ItQQTFgoAXRYhBERn1wN8
-Z8AgbJEhWqXCRAPZYiKRBQJqAu5VGxSAAAAAAAQADm1hbnUyLDIuNSsxLjEyLDIs
-MQIbAwUJBtkiawULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCRClwkQD2WIi
-kROkAP9l8u+JpHcrXgAXaldL/8lMpRVd7jYMQpHI4PUOw48RjwEAvTcFagueXV56
-q4kwBdy8apj4j0Pz6Ff1TrN0UUsCUAG4OARqAu5VEgorBgEEAZdVAQUBAQdAVjR+
-vUvVjhm1+Swc0HRTLpnSuORgHUyAKB0b21tYM1EDAQgHiJoEGBYKAEIWIQREZ9cD
-fGfAIGyRIVqlwkQD2WIikQUCagLuVRsUgAAAAAAEAA5tYW51MiwyLjUrMS4xMiwy
-LDECGwwFCQbZImsACgkQpcJEA9liIpGQygD/Q3aOGCLT7+V4ahmxcg9k5EVk69WC
-bSefZZ1m7v858fkBAL5dpy5UZt9EArH7aDIL98/TAd97aqS7e5MguY8Kt4kDuDME
-agLukRYJKwYBBAHaRw8BAQdAbx7tb5vuFQ7qEF/BDvBo9VFgFDS7nriExYIxcyyG
-K7SIlAQYFgoAPBsUgAAAAAAEAA5tYW51MiwyLjUrMS4xMiwyLDECGyAWIQREZ9cD
-fGfAIGyRIVqlwkQD2WIikQUCagLvEwAKCRClwkQD2WIikaFQAQDCA8xkdvEfU3DJ
-mn1WOQjamBszTgoU3O5FDlT0zU94OwD9GLJ2wxmaRsAZ7IyDMYvMQl9cF0PZQkeb
-GQ9Wx0fcjQk=
-=W0Jf
------END PGP PUBLIC KEY BLOCK-----`,
-        role: "admin"
-      },
-      {
-        armor: `-----BEGIN PGP PUBLIC KEY BLOCK-----
-
-mDMEagLuVRYJKwYBBAHaRw8BAQdAeWM0/pHL0izCxlT9jMA+7+lgZFtcSziTr0xa
-BNAt0YO0GVQgPEFSS0ZVVFVSRUBGT1hNQUlMLkNPTT6ItQQTFgoAXRYhBERn1wN8
-Z8AgbJEhWqXCRAPZYiKRBQJqAu5VGxSAAAAAAAQADm1hbnUyLDIuNSsxLjEyLDIs
-MQIbAwUJBtkiawULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCRClwkQD2WIi
-kROkAP9l8u+JpHcrXgAXaldL/8lMpRVd7jYMQpHI4PUOw48RjwEAvTcFagueXV56
-q4kwBdy8apj4j0Pz6Ff1TrN0UUsCUAG4OARqAu5VEgorBgEEAZdVAQUBAQdAVjR+
-vUvVjhm1+Swc0HRTLpnSuORgHUyAKB0b21tYM1EDAQgHiJoEGBYKAEIWIQREZ9cD
-fGfAIGyRIVqlwkQD2WIikQUCagLuVRsUgAAAAAAEAA5tYW51MiwyLjUrMS4xMiwy
-LDECGwwFCQbZImsACgkQpcJEA9liIpGQygD/Q3aOGCLT7+V4ahmxcg9k5EVk69WC
-bSefZZ1m7v858fkBAL5dpy5UZt9EArH7aDIL98/TAd97aqS7e5MguY8Kt4kDuDME
-agLukRYJKwYBBAHaRw8BAQdAbx7tb5vuFQ7qEF/BDvBo9VFgFDS7nriExYIxcyyG
-K7SIlAQYFgoAPBsUgAAAAAAEAA5tYW51MiwyLjUrMS4xMiwyLDECGyAWIQREZ9cD
-fGfAIGyRIVqlwkQD2WIikQUCagLvEwAKCRClwkQD2WIikaFQAQDCA8xkdvEfU3DJ
-mn1WOQjamBszTgoU3O5FDlT0zU94OwD9GLJ2wxmaRsAZ7IyDMYvMQl9cF0PZQkeb
-GQ9Wx0fcjQk=
-=W0Jf
------END PGP PUBLIC KEY BLOCK-----`,
-        role: "user"
-      }
+      { path: "../gpg/arkfuture", role: "admin" },
+      { path: "../gpg/arkfuture", role: "user" }
     ];
 
-    const searchBaseUrl = 'https://keys.openpgp.org/search?q=';
+    const searchProviders = [
+      { name: 'OPENPGP.ORG', base: 'https://keys.openpgp.org/search?q=' },
+      { name: 'UBUNTU', base: 'https://keyserver.ubuntu.com/pks/lookup?op=index&fingerprint=on&search=' },
+      { name: 'CIRCL.LU', base: 'https://openpgp.circl.lu/pks/lookup?op=index&fingerprint=on&search=' }
+    ];
+
+    function renderSearchLinks(value) {
+      return searchProviders.map(function (p) {
+        const url = p.base + encodeURIComponent(value);
+        return `<a class="search-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" title="Search on ${escapeHTML(p.name)}">[${escapeHTML(p.name)}]</a>`;
+      }).join(' ');
+    }
 
     function formatFingerprint(fp) {
       return fp.toUpperCase().replace(/(.{4})/g, '$1 ').trim();
@@ -917,9 +966,11 @@ GQ9Wx0fcjQk=
       const created = formatDate(createdDate);
 
       let expires = 'No expiration';
+      let expired = false;
       const expiryDate = await publicKey.getExpirationTime();
       if (expiryDate && expiryDate.getTime() !== Infinity && expiryDate.getTime() !== 0) {
         expires = formatDate(expiryDate);
+        expired = expiryDate.getTime() < Date.now();
       }
 
       const userIDs = publicKey.getUserIDs();
@@ -936,6 +987,7 @@ GQ9Wx0fcjQk=
         type: typeStr,
         created,
         expires,
+        expired,
         uid,
         armor: armorText.trim()
       };
@@ -943,7 +995,8 @@ GQ9Wx0fcjQk=
 
     function buildCardHTML(parsed, role, index) {
       const isAdmin = role === 'admin';
-      const cardClass = isAdmin ? 'admin-card' : 'user-card';
+      const expired = !!parsed.expired;
+      const cardClass = (isAdmin ? 'admin-card' : 'user-card') + (expired ? ' expired-card' : '');
       const roleTagClass = isAdmin ? 'root' : 'user-role';
       const roleTagText = isAdmin ? '[ROOT]' : '[user]';
       const roleIcon = isAdmin ? '[A]' : '[U]';
@@ -952,18 +1005,19 @@ GQ9Wx0fcjQk=
     <div class="key-card ${cardClass}" style="opacity:0;transform:translateY(20px);">
       <div class="card-header">
         <span class="role-tag ${roleTagClass}">${roleTagText}</span>
+        ${expired ? '<span class="role-tag expired-tag">[EXPIRED]</span>' : ''}
         <span class="role-icon">${roleIcon}</span>
         <span class="card-name">${escapeHTML(parsed.uid)}</span>
       </div>
       <div class="card-info">
         <span class="info-label">Key ID:</span><span class="info-value keyid">${escapeHTML(parsed.keyId)}</span><br>
         <span class="info-label">Type:</span><span class="info-value">${escapeHTML(parsed.type)}</span><br>
-        <span class="info-label">Fingerprint:</span><a class="info-value fingerprint" href="${searchBaseUrl}${escapeHTML(parsed.fingerprintRaw)}" target="_blank" rel="noopener noreferrer" title="Search this key on keys.openpgp.org">${escapeHTML(parsed.fingerprint)}</a><br>
+        <span class="info-label">Fingerprint:</span><span class="info-value fingerprint">${escapeHTML(parsed.fingerprint)}</span> <span class="search-links">${renderSearchLinks(parsed.fingerprintRaw)}</span><br>
         <span class="info-label">Created:</span><span class="info-value">${escapeHTML(parsed.created)}</span><br>
-        <span class="info-label">Expires:</span><span class="info-value">${escapeHTML(parsed.expires)}</span><br>
+        <span class="info-label${expired ? ' expired-label' : ''}">Expires:</span><span class="info-value${expired ? ' expired' : ''}">${escapeHTML(parsed.expires)}${expired ? ' (EXPIRED)' : ''}</span><br>
         ${parsed.email
-          ? `<span class="info-label">UID:</span><a class="info-value email" href="${searchBaseUrl}${escapeHTML(parsed.email)}" target="_blank" rel="noopener noreferrer" title="Search this email on keys.openpgp.org">${escapeHTML(parsed.uid)}</a>`
-          : `<span class="info-label">UID:</span><span class="info-value">${escapeHTML(parsed.uid)}</span>`
+          ? `<span class="info-label">UID:</span><span class="info-value email">${escapeHTML(parsed.uid)}</span> <span class="search-links">${renderSearchLinks(parsed.email)}</span>`
+          : `<span class="info-label">UID:</span><span class="info-value">${escapeHTML(parsed.uid)}</span> <span class="search-links">${renderSearchLinks(parsed.uid)}</span>`
         }
       </div>
       <div class="armor-block">
@@ -985,7 +1039,7 @@ GQ9Wx0fcjQk=
     </div>`;
     }
 
-    function buildErrorCardHTML(armorText, role, index, errorMsg) {
+    function buildErrorCardHTML(path, role, index, errorMsg, armorText) {
       const isAdmin = role === 'admin';
       const cardClass = 'error-card';
       const roleTagClass = isAdmin ? 'root' : 'user-role';
@@ -993,16 +1047,17 @@ GQ9Wx0fcjQk=
       const roleIcon = isAdmin ? '[A]' : '[U]';
 
       return `
-    <div class="key-card ${cardClass}" style="opacity:0;transform:translateY(20px);">
+    <div class="key-card ${cardClass}" role="alert" style="opacity:0;transform:translateY(20px);">
       <div class="card-header">
         <span class="role-tag ${roleTagClass}">${roleTagText}</span>
         <span class="role-icon">${roleIcon}</span>
-        <span class="card-name">PARSE ERROR</span>
+        <span class="card-name">DATA FAILED OR EXPIRED</span>
       </div>
       <div class="card-info">
+        <span class="info-label">Source:</span><span class="info-value">${escapeHTML(path)}</span><br>
         <span class="info-label">Error:</span><span class="info-value error-msg">${escapeHTML(errorMsg)}</span>
       </div>
-      <div class="armor-block">
+      ${armorText ? `<div class="armor-block">
         <div class="armor-header">
           <span>
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -1014,7 +1069,7 @@ GQ9Wx0fcjQk=
       </div>
       <button class="copy-btn" data-armor-index="${index}">
         <span class="copy-icon">[C]</span> COPY RAW
-      </button>
+      </button>` : ''}
     </div>`;
     }
 
@@ -1033,21 +1088,24 @@ GQ9Wx0fcjQk=
 
       let adminCount = 0;
       let userCount = 0;
+      let alertCount = 0;
 
       const results = [];
 
       for (let i = 0; i < keyConfig.length; i++) {
         const cfg = keyConfig[i];
+        let armor = '';
         try {
-          const parsed = await parseKey(cfg.armor);
+          const resp = await fetch(cfg.path, { cache: 'no-cache' });
+          if (!resp.ok) throw new Error('Failed to load ' + cfg.path + ' (HTTP ' + resp.status + ')');
+          armor = await resp.text();
+          const parsed = await parseKey(armor);
           results.push({ type: 'success', parsed, cfg, globalIndex: i });
-          if (cfg.role === 'admin') adminCount++;
-          else userCount++;
         } catch (e) {
-          results.push({ type: 'error', errorMsg: e.message, cfg, globalIndex: i });
-          if (cfg.role === 'admin') adminCount++;
-          else userCount++;
+          results.push({ type: 'error', errorMsg: e.message, cfg, globalIndex: i, armor });
         }
+        if (cfg.role === 'admin') adminCount++;
+        else userCount++;
       }
 
       for (const r of results) {
@@ -1058,10 +1116,12 @@ GQ9Wx0fcjQk=
           targetGrid.insertAdjacentHTML('beforeend', html);
           allArmorTexts[r.globalIndex] = r.parsed.armor;
           allKeyIds[r.globalIndex] = r.parsed.keyId;
+          if (r.parsed.expired) alertCount++;
         } else {
-          const html = buildErrorCardHTML(r.cfg.armor, r.cfg.role, r.globalIndex, r.errorMsg);
+          const html = buildErrorCardHTML(r.cfg.path, r.cfg.role, r.globalIndex, r.errorMsg, (r.armor || '').trim());
           targetGrid.insertAdjacentHTML('beforeend', html);
-          allArmorTexts[r.globalIndex] = r.cfg.armor.trim();
+          allArmorTexts[r.globalIndex] = (r.armor || '').trim();
+          alertCount++;
           allKeyIds[r.globalIndex] = null;
         }
       }
@@ -1069,6 +1129,9 @@ GQ9Wx0fcjQk=
       document.getElementById('footerKeys').textContent = String(adminCount + userCount).padStart(2, '0');
       document.getElementById('footerAdmin').textContent = String(adminCount).padStart(2, '0');
       document.getElementById('footerUser').textContent = String(userCount).padStart(2, '0');
+      document.getElementById('footerAlert').textContent = String(alertCount).padStart(2, '0');
+      document.getElementById('footerStatus').textContent = alertCount > 0 ? 'ALERT' : 'ONLINE';
+      document.querySelector('.footer-bar').classList.toggle('alert', alertCount > 0);
 
       document.querySelectorAll('.copy-btn').forEach(btn => {
         btn.addEventListener('click', function () {
@@ -1139,7 +1202,10 @@ GQ9Wx0fcjQk=
     window.addEventListener('load', () => {
       if (typeof openpgp === 'undefined') {
         document.getElementById('adminGrid').innerHTML =
-          '<div class="key-card error-card" style="opacity:1;transform:none;"><div class="card-info"><span class="info-value error-msg">OpenPGP.js CDN failed to load. Please check your network connection and refresh the page.</span></div></div>';
+          '<div class="key-card error-card" role="alert" style="opacity:1;transform:none;"><div class="card-header"><span class="card-name">DATA FAILED OR EXPIRED</span></div><div class="card-info"><span class="info-value error-msg">OpenPGP.js CDN failed to load. Please check your network connection and refresh the page.</span></div></div>';
+        document.getElementById('footerStatus').textContent = 'ALERT';
+        document.getElementById('footerAlert').textContent = '01';
+        document.querySelector('.footer-bar').classList.add('alert');
         return;
       }
       initPage();
