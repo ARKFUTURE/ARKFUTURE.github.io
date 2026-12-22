@@ -234,9 +234,10 @@ nav.site-header {
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(48px, 10vw, 120px);
+  font-size: clamp(1.5rem, 8vw, 120px);
   font-weight: 900;
-  letter-spacing: .2em;
+  letter-spacing: clamp(.05em, 1vw, .2em);
+  overflow-wrap: anywhere;
   color: #e0e0f0;
   text-align: center;
   position: relative;

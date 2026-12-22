@@ -239,10 +239,11 @@ iframe {
 }
 
 .hero__title {
-  font-size: clamp(44px, 9vw, 96px);
+  font-size: clamp(1.4rem, 7vw, 96px);
   font-weight: 700;
-  letter-spacing: 18px;
-  text-indent: 18px;
+  letter-spacing: clamp(2px, 1.5vw, 18px);
+  text-indent: clamp(2px, 1.5vw, 18px);
+  overflow-wrap: anywhere;
   text-transform: uppercase;
   color: transparent;
   background: linear-gradient(100deg, #FCE300 0%, #FFD500 45%, #12C9AF 100%);
@@ -671,10 +672,6 @@ section {
     padding: 88px 20px 76px;
   }
 
-  .hero__title {
-    letter-spacing: 8px;
-    text-indent: 8px;
-  }
 
   main {
     padding: 0 16px 60px;

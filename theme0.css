@@ -149,11 +149,12 @@ body::before {
 }
 
 .hero__title {
-  font-size: 300%;
+  font-size: clamp(1.25rem, 6vw, 3rem);
   font-weight: 700;
   font-family: 'Orbitron', sans-serif;
   text-transform: uppercase;
-  letter-spacing: 4px;
+  letter-spacing: clamp(1px, .5vw, 4px);
+  overflow-wrap: anywhere;
   /* 字色降饱和度压亮度，不再是纯霓虹青 */
   color: rgba(0, 200, 220, 0.78);
   position: relative;
@@ -486,10 +487,6 @@ a:hover::after {
   body {
     padding: 12px;
     font-size: 0.95rem;
-  }
-  .hero__title {
-    font-size: 200%;
-    letter-spacing: 2px;
   }
   .about__heading,
   .net__heading,
