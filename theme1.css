@@ -1,6 +1,6 @@
 ﻿/* ═══════════════════════════════════════════════════════════════
    ▌ THEME1 — CYBERPUNK TERMINAL
-   ▌ ARKFUTURE // NEON_GRID v2.0
+   ▌ ARKFUTURE // NEON_GRID
    ▌ "The future is already here — it's just not evenly distributed."
    ═══════════════════════════════════════════════════════════════ */
 
@@ -273,7 +273,7 @@ nav.site-header {
 
 /* 副标题 + 闪烁光标 */
 .hero__title::after {
-  content: '[ ARKFUTURE - ONLINE // SERVICES v2.0 ] █';
+  content: '[ ARKFUTURE - ONLINE // SERVICES ] █';
   display: block;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -1013,7 +1013,7 @@ section,
 
 /* ═══════════════════════════════════
    ▌ END OF THEME1
-   ▌ ARKFUTURE // NEON_GRID v2.0
+   ▌ ARKFUTURE // NEON_GRID
    ▌ "Stay hungry. Stay foolish. Stay cyber."
    ═══════════════════════════════════ */
 
