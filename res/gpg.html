@@ -908,16 +908,15 @@
       const text = await resp.text();
       const entries = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
         const parts = line.split('/');
-        if (parts.length !== 5) return null;
+        if (parts.length !== 4) return null;
         const sha = parts[0].trim().toLowerCase();
-        const email = parts[1].trim().toLowerCase();
-        const name = parts[2].trim().toLowerCase();
-        const fingerprint = parts[3].trim().toLowerCase();
-        const file = parts[4].trim().toLowerCase();
-        if (!/^[a-f0-9]{128}$/.test(sha) || !email || !name || !/^[a-f0-9]{40,64}$/.test(fingerprint) || !file || file.includes('/')) return null;
-        return { sha, email, name, fingerprint, file };
+        const fingerprint = parts[1].trim().toLowerCase();
+        const email = parts[2].trim().toLowerCase();
+        const name = parts[3].trim().toLowerCase();
+        if (!/^[a-f0-9]{128}$/.test(sha) || !/^[a-f0-9]{40,64}$/.test(fingerprint) || !email || !name) return null;
+        return { sha, fingerprint, email, name };
       }).filter(Boolean);
-      if (entries.length === 0) throw new Error('No valid SHA512 / EMAIL / NAME / FINGERPRINT / FILE entries in ' + shaListPath);
+      if (entries.length === 0) throw new Error('No valid SHA512 / FINGERPRINT / EMAIL / NAME entries in ' + shaListPath);
       return entries;
     }
 
@@ -926,23 +925,20 @@
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    function verifyKey(sha, uidEmail, uidName, fingerprint, fileName, entries) {
+    function verifyKey(sha, uidEmail, uidName, fingerprint, entries) {
       const email = (uidEmail || '').toLowerCase();
       const name = (uidName || '').toLowerCase();
       const fp = (fingerprint || '').toLowerCase();
-      const file = (fileName || '').toLowerCase();
       const bySha = entries.filter(e => e.sha === sha);
       const byEmail = entries.filter(e => e.email === email);
       const byName = entries.filter(e => e.name === name);
       const byFingerprint = entries.filter(e => e.fingerprint === fp);
-      const byFile = entries.filter(e => e.file === file);
-      const full = entries.filter(e => e.sha === sha && e.email === email && e.name === name && e.fingerprint === fp && e.file === file);
+      const full = entries.filter(e => e.sha === sha && e.fingerprint === fp && e.email === email && e.name === name);
       const checks = [
         { label: 'SHA512', ok: bySha.length > 0 },
+        { label: 'FINGERPRINT', ok: byFingerprint.length > 0 },
         { label: 'EMAIL', ok: byEmail.length > 0 },
         { label: 'NAME', ok: byName.length > 0 },
-        { label: 'FINGERPRINT', ok: byFingerprint.length > 0 },
-        { label: 'FILE', ok: byFile.length > 0 },
         { label: 'CROSS', ok: full.length > 0 }
       ];
       const failed = checks.filter(c => !c.ok).map(c => c.label);
@@ -1069,7 +1065,7 @@
       const verified = !!parsed.verified;
       const verifyClass = verified ? 'verified-tag' : 'unverified-tag';
       const verifyLabel = verified ? '[VERIFIED]' : '[UNVERIFIED]';
-      const verifyTitle = verified ? 'SHA512 / EMAIL / NAME / FINGERPRINT / FILE cross-verified' : 'Cross-check failed: ' + (parsed.verifyFailed || []).join(' / ');
+      const verifyTitle = verified ? 'SHA512 / FINGERPRINT / EMAIL / NAME cross-verified' : 'Cross-check failed: ' + (parsed.verifyFailed || []).join(' / ');
 
       return `
     <div class="key-card ${cardClass}" style="opacity:0;transform:translateY(20px);">
@@ -1182,7 +1178,7 @@
           armor = new TextDecoder('utf-8').decode(buffer);
           const parsed = await parseKey(armor);
           const check = shaEntries.length
-            ? verifyKey(actual, parsed.email, parsed.name, parsed.fingerprintRaw, cfg.path.split('/').pop(), shaEntries)
+            ? verifyKey(actual, parsed.email, parsed.name, parsed.fingerprintRaw, shaEntries)
             : { verified: false, failed: [shaError || 'No allowlist entries'] };
           parsed.verified = check.verified;
           parsed.verifyFailed = check.failed;
