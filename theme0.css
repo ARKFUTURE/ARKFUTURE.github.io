@@ -306,7 +306,8 @@ main {
 .net__widget {
   display: block;
   border: none;
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   height: 200px;
   margin: 8px 0;
 }
@@ -508,11 +509,6 @@ a:hover::after {
   .licenses__body,
   .ending__body {
     padding: 1rem;
-  }
-  /* 手机端 IRC iframe 防溢出 */
-  .net__widget {
-    max-width: 100% !important;
-    width: 100% !important;
   }
 }
 

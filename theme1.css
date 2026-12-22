@@ -739,7 +739,8 @@ p {
 iframe.net__widget {
   border: 1px solid var(--cyber-border);
   background: var(--cyber-bg-deep);
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   height: 200px;
 }
 
@@ -870,11 +871,6 @@ section {
   .net__body {
     clip-path: none;
     padding: 12px 14px;
-  }
-
-  .net__widget {
-    max-width: 100%;
-    width: 100%;
   }
 
   .licenses__body ul {
