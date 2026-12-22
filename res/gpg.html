@@ -268,6 +268,19 @@
       background: rgba(0, 255, 255, .05);
       text-shadow: 0 0 10px #00ffff;
       box-shadow: 0 0 10px rgba(0, 255, 255, .2), inset 0 0 10px rgba(0, 255, 255, .03);
+      animation: userPulse 2s infinite;
+    }
+
+    @keyframes userPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(0, 255, 255, .2), inset 0 0 10px rgba(0, 255, 255, .03)
+      }
+
+      50% {
+        box-shadow: 0 0 24px rgba(0, 255, 255, .5), inset 0 0 20px rgba(0, 255, 255, .08)
+      }
     }
 
     .section-label {
@@ -354,7 +367,21 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px 10px;
-      margin-bottom: 15px;
+      margin-bottom: 8px;
+    }
+
+    .card-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(255, 255, 255, .1);
+    }
+
+    .error-card .card-header {
+      margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px dashed rgba(255, 255, 255, .1);
     }
@@ -367,37 +394,6 @@
       letter-spacing: 2px;
       border: 1px solid;
       border-radius: 2px;
-    }
-
-    .role-tag.root {
-      color: #ff6b00;
-      border-color: #ff6b00;
-      background: rgba(255, 107, 0, .1);
-      text-shadow: 0 0 8px #ff6b00;
-      animation: rootBlink 2s infinite;
-    }
-
-    @keyframes rootBlink {
-
-      0%,
-      100% {
-        opacity: 1
-      }
-
-      50% {
-        opacity: .5
-      }
-    }
-
-    .role-tag.user-role {
-      color: #00ffff;
-      border-color: #00ffff;
-      background: rgba(0, 255, 255, .06);
-      text-shadow: 0 0 6px #00ffff;
-    }
-
-    .role-icon {
-      font-size: 1.3em;
     }
 
     .card-name {
@@ -798,6 +794,13 @@
       text-shadow: 0 0 8px rgba(255, 34, 85, .6);
     }
 
+    .role-tag.revoked-tag {
+      color: #ff2255;
+      border-color: #ff2255;
+      background: rgba(255, 34, 85, .3);
+      text-shadow: 0 0 10px rgba(255, 34, 85, .8);
+    }
+
     .role-tag.verified-tag {
       color: #00ff41;
       border-color: #00ff41;
@@ -1034,6 +1037,13 @@
         expired = expiryDate.getTime() < Date.now();
       }
 
+      let revoked = false;
+      try {
+        revoked = await publicKey.isRevoked();
+      } catch (e) {
+        revoked = false;
+      }
+
       const userIDs = publicKey.getUserIDs();
       const uid = userIDs.length > 0 ? userIDs[0] : '(no UID)';
 
@@ -1052,6 +1062,7 @@
         created,
         expires,
         expired,
+        revoked,
         uid,
         armor: armorText.trim()
       };
@@ -1060,10 +1071,8 @@
     function buildCardHTML(parsed, role, index) {
       const isAdmin = role === 'admin';
       const expired = !!parsed.expired;
-      const cardClass = (isAdmin ? 'admin-card' : 'user-card') + (expired ? ' expired-card' : '');
-      const roleTagClass = isAdmin ? 'root' : 'user-role';
-      const roleTagText = isAdmin ? '[ROOT]' : '[user]';
-      const roleIcon = isAdmin ? '[A]' : '[U]';
+      const revoked = !!parsed.revoked;
+      const cardClass = (isAdmin ? 'admin-card' : 'user-card') + ((expired || revoked) ? ' expired-card' : '');
       const verified = !!parsed.verified;
       const verifyClass = verified ? 'verified-tag' : 'unverified-tag';
       const verifyLabel = verified ? '[VERIFIED]' : '[UNVERIFIED]';
@@ -1072,11 +1081,12 @@
       return `
     <div class="key-card ${cardClass}" style="opacity:0;transform:translateY(20px);">
       <div class="card-header">
-        <span class="role-tag ${roleTagClass}">${roleTagText}</span>
+        <span class="card-name">${escapeHTML(parsed.uid)}</span>
+      </div>
+      <div class="card-status">
+        ${revoked ? '<span class="role-tag revoked-tag">[REVOKED]</span>' : ''}
         ${expired ? '<span class="role-tag expired-tag">[EXPIRED]</span>' : ''}
         <span class="role-tag ${verifyClass}" title="${escapeHTML(verifyTitle)}">${verifyLabel}</span>
-        <span class="role-icon">${roleIcon}</span>
-        <span class="card-name">${escapeHTML(parsed.uid)}</span>
       </div>
       <div class="card-info">
         <span class="info-label">Key ID:</span><span class="info-value keyid">${escapeHTML(parsed.keyId)}</span><br>
@@ -1109,17 +1119,11 @@
     }
 
     function buildErrorCardHTML(path, role, index, errorMsg, armorText) {
-      const isAdmin = role === 'admin';
       const cardClass = 'error-card';
-      const roleTagClass = isAdmin ? 'root' : 'user-role';
-      const roleTagText = isAdmin ? '[ROOT]' : '[user]';
-      const roleIcon = isAdmin ? '[A]' : '[U]';
 
       return `
     <div class="key-card ${cardClass}" role="alert" style="opacity:0;transform:translateY(20px);">
       <div class="card-header">
-        <span class="role-tag ${roleTagClass}">${roleTagText}</span>
-        <span class="role-icon">${roleIcon}</span>
         <span class="card-name">DATA FAILED OR EXPIRED</span>
       </div>
       <div class="card-info">
@@ -1200,7 +1204,7 @@
           targetGrid.insertAdjacentHTML('beforeend', html);
           allArmorTexts[r.globalIndex] = r.parsed.armor;
           allKeyIds[r.globalIndex] = r.parsed.keyId;
-          if (r.parsed.expired) alertCount++;
+          if (r.parsed.expired || r.parsed.revoked) alertCount++;
         } else {
           const html = buildErrorCardHTML(r.cfg.path, r.cfg.role, r.globalIndex, r.errorMsg, (r.armor || '').trim());
           targetGrid.insertAdjacentHTML('beforeend', html);
