@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GPG PUBLIC KEY — Team Keychain</title>
-  <script src="https://unpkg.com/openpgp@5.11.2/dist/openpgp.min.js"></script>
+  <script src="/js/openpgp.min.js"></script>
   <style>
     *,
     *::before,
@@ -1202,7 +1202,7 @@
     window.addEventListener('load', () => {
       if (typeof openpgp === 'undefined') {
         document.getElementById('adminGrid').innerHTML =
-          '<div class="key-card error-card" role="alert" style="opacity:1;transform:none;"><div class="card-header"><span class="card-name">DATA FAILED OR EXPIRED</span></div><div class="card-info"><span class="info-value error-msg">OpenPGP.js CDN failed to load. Please check your network connection and refresh the page.</span></div></div>';
+          '<div class="key-card error-card" role="alert" style="opacity:1;transform:none;"><div class="card-header"><span class="card-name">DATA FAILED OR EXPIRED</span></div><div class="card-info"><span class="info-value error-msg">OpenPGP.js failed to load. Please refresh the page and try again.</span></div></div>';
         document.getElementById('footerStatus').textContent = 'ALERT';
         document.getElementById('footerAlert').textContent = '01';
         document.querySelector('.footer-bar').classList.add('alert');
