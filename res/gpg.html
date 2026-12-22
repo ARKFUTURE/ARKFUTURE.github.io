@@ -923,7 +923,8 @@
     }
 
     async function sha512Hex(buffer) {
-      const digest = await crypto.subtle.digest('SHA-512', buffer);
+      const normalized = new TextDecoder('utf-8').decode(buffer).replace(/\r\n/g, '\n');
+      const digest = await crypto.subtle.digest('SHA-512', new TextEncoder().encode(normalized));
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
