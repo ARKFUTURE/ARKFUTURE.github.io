@@ -457,30 +457,6 @@
       text-shadow: 0 0 5px rgba(255, 102, 204, .4);
     }
 
-    .info-value.email {
-      color: #66ccff;
-      text-shadow: 0 0 5px rgba(102, 204, 255, .4);
-      text-decoration: none;
-      cursor: pointer;
-      transition: all .25s ease;
-      word-break: break-all;
-    }
-
-    .info-value.email:hover {
-      text-shadow: 0 0 15px rgba(102, 204, 255, .8), 0 0 30px rgba(102, 204, 255, .4);
-      color: #99ddff;
-    }
-
-    .admin-card .info-value.email {
-      color: #ffaa44;
-      text-shadow: 0 0 6px rgba(255, 170, 68, .5);
-    }
-
-    .admin-card .info-value.email:hover {
-      text-shadow: 0 0 15px rgba(255, 170, 68, .8), 0 0 30px rgba(255, 170, 68, .4);
-      color: #ffcc88;
-    }
-
     .info-value.error-msg {
       color: #ff2255;
       text-shadow: 0 0 5px rgba(255, 34, 85, .5);
@@ -1094,10 +1070,7 @@
         <span class="info-label">Fingerprint:</span><span class="info-value fingerprint">${escapeHTML(parsed.fingerprint)}</span> <span class="search-links">${renderSearchLinks(parsed.fingerprintRaw)}</span><br>
         <span class="info-label">Created:</span><span class="info-value">${escapeHTML(parsed.created)}</span><br>
         <span class="info-label${expired ? ' expired-label' : ''}">Expires:</span><span class="info-value${expired ? ' expired' : ''}">${escapeHTML(parsed.expires)}${expired ? ' (EXPIRED)' : ''}</span><br>
-        ${parsed.email
-          ? `<span class="info-label">UID:</span><span class="info-value email">${escapeHTML(parsed.uid)}</span> <span class="search-links">${renderSearchLinks(parsed.email)}</span>`
-          : `<span class="info-label">UID:</span><span class="info-value">${escapeHTML(parsed.uid)}</span> <span class="search-links">${renderSearchLinks(parsed.uid)}</span>`
-        }
+        <span class="info-label">UID:</span><span class="info-value">${escapeHTML(parsed.uid)}</span>
       </div>
       <div class="armor-block">
         <div class="armor-header">
