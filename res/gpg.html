@@ -1067,10 +1067,10 @@
       <div class="card-info">
         <span class="info-label">Key ID:</span><span class="info-value keyid">${escapeHTML(parsed.keyId)}</span><br>
         <span class="info-label">Type:</span><span class="info-value">${escapeHTML(parsed.type)}</span><br>
-        <span class="info-label">Fingerprint:</span><span class="info-value fingerprint">${escapeHTML(parsed.fingerprint)}</span> <span class="search-links">${renderSearchLinks(parsed.fingerprintRaw)}</span><br>
         <span class="info-label">Created:</span><span class="info-value">${escapeHTML(parsed.created)}</span><br>
         <span class="info-label${expired ? ' expired-label' : ''}">Expires:</span><span class="info-value${expired ? ' expired' : ''}">${escapeHTML(parsed.expires)}${expired ? ' (EXPIRED)' : ''}</span><br>
-        <span class="info-label">UID:</span><span class="info-value">${escapeHTML(parsed.uid)}</span>
+        <span class="info-label">UID:</span><span class="info-value">${escapeHTML(parsed.uid)}</span><br>
+        <span class="info-label">Fingerprint:</span><span class="info-value fingerprint">${escapeHTML(parsed.fingerprint)}</span> <span class="search-links">${renderSearchLinks(parsed.fingerprintRaw)}</span>
       </div>
       <div class="armor-block">
         <div class="armor-header">
