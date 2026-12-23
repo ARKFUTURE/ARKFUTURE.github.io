@@ -17,6 +17,8 @@
                 'ARKFUTURE',
                 'ARK LAB',
                 'ARKFUTURE STUDIO',
+                'Technology knows no bounds, dare to innovate',
+                'Reflect on history to gain insight into the future',
                 '技术无止，勇于创新',
                 '以史为镜，洞察未来'
             ],
