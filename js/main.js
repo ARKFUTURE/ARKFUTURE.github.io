@@ -26,7 +26,8 @@
             deleteSpeed: 55,
             pauseFull: 1600,
             pauseEmpty: 350,
-            blinkInterval: 500
+            blinkInterval: 500,
+            maxUnits: 26
         }
     };
 
@@ -101,6 +102,7 @@
 
     const TitleTypewriter = (() => {
         const cfg = CONFIG.typewriter;
+        const titles = cfg.titles.map(t => Array.from(t));
         let idx = 0;
         let pos = 0;
         let deleting = false;
@@ -109,8 +111,25 @@
         let cursorTimer = null;
         let timer = null;
 
+        function charUnits(ch) {
+            return /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE10-\uFE19\uFE30-\uFE6F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(ch) ? 2 : 1;
+        }
+
+        function visibleTail(chars) {
+            let units = 0;
+            let start = chars.length;
+            while (start > 0) {
+                const width = charUnits(chars[start - 1]);
+                if (units + width > cfg.maxUnits) break;
+                units += width;
+                start--;
+            }
+            return chars.slice(start).join('');
+        }
+
         function render() {
-            document.title = cfg.titles[idx].slice(0, pos) + (cursor ? '█' : ' ');
+            const text = titles[idx].slice(0, pos);
+            document.title = visibleTail(text) + (cursor ? '█' : ' ');
         }
 
         function setCursorSolid() {
@@ -134,7 +153,7 @@
         }
 
         function step() {
-            const cur = cfg.titles[idx];
+            const cur = titles[idx];
             if (!deleting) {
                 if (pos < cur.length) {
                     setCursorSolid();
