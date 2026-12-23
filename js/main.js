@@ -103,7 +103,8 @@
     const TitleTypewriter = (() => {
         const cfg = CONFIG.typewriter;
         const titles = cfg.titles.map(t => Array.from(t));
-        let idx = 0;
+        let queue = [];
+        let idx = -1;
         let pos = 0;
         let deleting = false;
         let cursor = true;
@@ -126,6 +127,28 @@
             }
             return chars.slice(start).join('');
         }
+
+        function refill() {
+            queue = cfg.titles.map((_, i) => i);
+            for (let i = queue.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = queue[i];
+                queue[i] = queue[j];
+                queue[j] = tmp;
+            }
+            if (queue.length > 1 && queue[queue.length - 1] === idx) {
+                const tmp = queue[0];
+                queue[0] = queue[queue.length - 1];
+                queue[queue.length - 1] = tmp;
+            }
+        }
+
+        function nextIndex() {
+            if (queue.length === 0) refill();
+            return queue.pop();
+        }
+
+        idx = nextIndex();
 
         function render() {
             const text = titles[idx].slice(0, pos);
@@ -175,7 +198,7 @@
                     schedule(cfg.deleteSpeed);
                 } else {
                     setCursorBlink();
-                    idx = (idx + 1) % cfg.titles.length;
+                    idx = nextIndex();
                     deleting = false;
                     schedule(cfg.pauseEmpty);
                 }
